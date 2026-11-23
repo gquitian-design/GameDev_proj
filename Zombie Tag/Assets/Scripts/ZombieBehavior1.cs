@@ -28,17 +28,18 @@ public class ZombieBehavior1 : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
         groundY = transform.position.y;
-        
-        if(controller == null){
-            Debug.LogError("Contoller not found");
-        } else if (!controller.enabled){
-            Debug.LogError("Contorller is diabled");
+
+        if (player == null || player == transform)
+        {
+            GameObject p = GameObject.FindWithTag("Player");
+            if (p != null) player = p.transform;
+            else Debug.LogError("No object tagged 'Player' found");
         }
 
-       if (animator == null)
-        {
-            animator = GetComponentInChildren<Animator>();
-        }
+        if (controller == null) Debug.LogError("Controller not found");
+        else if (!controller.enabled) Debug.LogError("Controller is disabled");
+
+        if (animator == null) animator = GetComponentInChildren<Animator>();
     }
 
     // Update is called once per frame

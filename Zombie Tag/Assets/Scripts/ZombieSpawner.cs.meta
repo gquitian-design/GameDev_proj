@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: 4358ac3489a1942a38619799a9c794c6
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - zombiePrefab: {fileID: 5895215694474664195, guid: 9b2da46963c82402e9326b4f0baae941, type: 3}
+  - player: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
