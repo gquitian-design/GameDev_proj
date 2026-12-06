@@ -70,7 +70,7 @@ MonoBehaviour:
   rotationSpeed: 5
   obstacleMask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   lookAhead: 2
   probeRadius: 0.4
   probeHeight: 0.5
@@ -121,7 +121,7 @@ Animator:
   m_Controller: {fileID: 9100000, guid: e28cb5f93b148704fa1f735972ad9dce, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
-  m_ApplyRootMotion: 1
+  m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_WarningMessage: 
@@ -183,6 +183,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 62280df0d5616eb438e2511bf19c5400, type: 3}
       propertyPath: m_Name
       value: Zombie1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 62280df0d5616eb438e2511bf19c5400, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 62280df0d5616eb438e2511bf19c5400, type: 3}
       propertyPath: m_Controller

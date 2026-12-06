@@ -15,11 +15,11 @@ public class ZombieSpawner : MonoBehaviour
     public int maxZombies = 30;
 
     [Header("Spawn Area")]
-    public float minDistanceFromPlayer = 15f;
-    public float maxDistanceFromPlayer = 30f;
-    public Vector2 mapMin = new Vector2(0f, 0f);    // X/Z corner of the playable area
-    public Vector2 mapMax = new Vector2(60f, 60f);  // opposite corner
-    public LayerMask groundMask = ~0;
+    public float minDistanceFromPlayer = 4.5f;
+    public float maxDistanceFromPlayer = 20f;
+    public Vector2 mapMin = new Vector2(6.2f, 22f);      // X/Z corner inside the fence
+    public Vector2 mapMax = new Vector2(18.1f, 35.8f);   // opposite corner inside the fence
+    public LayerMask groundMask = ~(1 << 6);
 
     float currentInterval;
     float timer;
@@ -29,6 +29,13 @@ public class ZombieSpawner : MonoBehaviour
     {
         currentInterval = startInterval;
         timer = currentInterval;
+
+        if (player == null)
+        {
+            GameObject p = GameObject.FindWithTag("Player");
+            if (p != null) player = p.transform;
+            else Debug.LogError("ZombieSpawner: No object tagged 'Player' found");
+        }
     }
 
     void Update()
@@ -45,25 +52,49 @@ public class ZombieSpawner : MonoBehaviour
 
     void TrySpawn()
     {
-        for (int i = 0; i < 10; i++) // a few attempts to find a valid spot
+        if (zombiePrefab == null || player == null) return;
+
+        int obstacleMask = LayerMask.GetMask("Obstacle");
+        Terrain terrain = Terrain.activeTerrain;
+
+        for (int i = 0; i < 30; i++) // attempts to find a valid spot
         {
             Vector3 pos = new Vector3(
                 Random.Range(mapMin.x, mapMax.x), 200f,
                 Random.Range(mapMin.y, mapMax.y));
 
-            // Drop onto the terrain so zombies spawn on the ground
-            if (!Physics.Raycast(pos, Vector3.down, out RaycastHit hit, 500f, groundMask))
+            Vector3 spawnPos;
+            if (Physics.Raycast(pos, Vector3.down, out RaycastHit hit, 500f, groundMask, QueryTriggerInteraction.Ignore))
+            {
+                spawnPos = hit.point;
+                if (terrain != null)
+                {
+                    spawnPos.y = terrain.SampleHeight(spawnPos) + terrain.transform.position.y;
+                }
+            }
+            else if (terrain != null)
+            {
+                spawnPos = new Vector3(pos.x, terrain.SampleHeight(pos) + terrain.transform.position.y, pos.z);
+            }
+            else
+            {
                 continue;
+            }
 
-            float dist = Vector3.Distance(hit.point, player.position);
+            float dist = Vector3.Distance(spawnPos, player.position);
             if (dist < minDistanceFromPlayer || dist > maxDistanceFromPlayer)
                 continue;
 
-            GameObject z = Instantiate(zombiePrefab, hit.point, Quaternion.identity);
+            if (obstacleMask != 0 && Physics.CheckSphere(spawnPos + Vector3.up * 1f, 0.5f, obstacleMask, QueryTriggerInteraction.Ignore))
+                continue;
+
+            GameObject z = Instantiate(zombiePrefab, spawnPos, Quaternion.identity);
             alive++;
             z.AddComponent<SpawnTracker>().spawner = this;
             return;
         }
+
+        Debug.LogWarning("ZombieSpawner: Failed to find a valid spawn position.");
     }
 
     public void OnZombieDestroyed() => alive--;

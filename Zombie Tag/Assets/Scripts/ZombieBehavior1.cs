@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class ZombieBehavior1 : MonoBehaviour
 {
@@ -40,6 +41,32 @@ public class ZombieBehavior1 : MonoBehaviour
         else if (!controller.enabled) Debug.LogError("Controller is disabled");
 
         if (animator == null) animator = GetComponentInChildren<Animator>();
+        foreach (Animator a in GetComponentsInChildren<Animator>())
+        {
+            if (a != animator) a.enabled = false;
+        }
+
+        if (Terrain.activeTerrain != null)
+        {
+            float terrainY = Terrain.activeTerrain.SampleHeight(transform.position) + Terrain.activeTerrain.transform.position.y;
+            groundY = terrainY;
+            if (!Mathf.Approximately(transform.position.y, groundY))
+            {
+                if (controller != null) controller.enabled = false;
+                Vector3 pos = transform.position;
+                pos.y = groundY;
+                transform.position = pos;
+                if (controller != null) controller.enabled = true;
+            }
+        }
+
+        if (obstacleMask == 0)
+        {
+            int mask = LayerMask.GetMask("Obstacle");
+            if (mask != 0) obstacleMask = mask;
+        }
+
+        EnsureObstacleColliders();
     }
 
     // Update is called once per frame
@@ -70,6 +97,8 @@ public class ZombieBehavior1 : MonoBehaviour
             hasCaughtPlayer = true;
             Debug.Log("Zombie has caught the player");
             SetMoving(false);
+            initializedSceneHandle = -1;
+            SceneManager.LoadScene("MainMenu");
             return;
         }
 
@@ -84,7 +113,10 @@ public class ZombieBehavior1 : MonoBehaviour
         }
 
         Vector3 move = moveDirection * moveSpeed * Time.deltaTime;
-        move.y = groundY - transform.position.y;
+        float targetY = Terrain.activeTerrain != null
+            ? Terrain.activeTerrain.SampleHeight(transform.position) + Terrain.activeTerrain.transform.position.y
+            : groundY;
+        move.y = targetY - transform.position.y;
         controller.Move(move);
         SetMoving(true);
 
@@ -137,5 +169,37 @@ public class ZombieBehavior1 : MonoBehaviour
         {
             animator.SetFloat("Speed", moving ? 1f : 0f);
         }
+    }
+
+    private static int initializedSceneHandle = -1;
+
+    static void EnsureObstacleColliders()
+    {
+        Scene activeScene = SceneManager.GetActiveScene();
+        if (initializedSceneHandle == activeScene.handle) return;
+        initializedSceneHandle = activeScene.handle;
+
+        int obstacleLayer = LayerMask.NameToLayer("Obstacle");
+        if (obstacleLayer < 0) return;
+
+        foreach (MeshFilter mf in FindObjectsOfType<MeshFilter>())
+        {
+            if (mf.sharedMesh == null || mf.GetComponentInParent<Collider>() != null) continue;
+            if (!IsObstacleHierarchy(mf.transform, obstacleLayer)) continue;
+
+            mf.gameObject.layer = obstacleLayer;
+            MeshCollider mc = mf.gameObject.AddComponent<MeshCollider>();
+            mc.sharedMesh = mf.sharedMesh;
+        }
+    }
+
+    static bool IsObstacleHierarchy(Transform t, int obstacleLayer)
+    {
+        while (t != null)
+        {
+            if (t.gameObject.layer == obstacleLayer || t.CompareTag("obstacle")) return true;
+            t = t.parent;
+        }
+        return false;
     }
 }

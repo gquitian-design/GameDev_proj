@@ -70,7 +70,7 @@ MonoBehaviour:
   rotationSpeed: 5
   obstacleMask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   lookAhead: 2
   probeRadius: 0.4
   probeHeight: 0.5
@@ -183,6 +183,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 62280df0d5616eb438e2511bf19c5400, type: 3}
       propertyPath: m_Name
       value: Zombie1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 62280df0d5616eb438e2511bf19c5400, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 62280df0d5616eb438e2511bf19c5400, type: 3}
       propertyPath: m_Controller

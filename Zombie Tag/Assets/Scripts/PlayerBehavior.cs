@@ -9,6 +9,7 @@ public class PlayerBehavior : MonoBehaviour
     [SerializeField] private float rotationSpeed = 10f;
     
     public Transform characterModel;
+    [SerializeField] private Animator animator;
     private CharacterController controller;
     private float groundY;
     // Start is called before the first frame update
@@ -16,6 +17,8 @@ public class PlayerBehavior : MonoBehaviour
     {
       controller = GetComponent<CharacterController>();  
       groundY = transform.position.y; // locks y of init position
+      if (animator == null) animator = GetComponentInChildren<Animator>();
+      if (animator != null) animator.applyRootMotion = false;
     }
 
     // Update is called once per frame
@@ -50,15 +53,21 @@ public class PlayerBehavior : MonoBehaviour
             controller.enabled = true;
         }
 
+        bool isMoving = direction.sqrMagnitude > 0.01f;
+        if (animator != null)
+        {
+            animator.SetFloat("Speed", isMoving ? 1f : 0f);
+        }
+
         // Rotate only the visual model
-        if (direction.sqrMagnitude > 0.01f && characterModel != null)
+        if (isMoving && characterModel != null)
         {
             float targetY = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
 
             float newY = Mathf.LerpAngle(characterModel.eulerAngles.y, targetY, rotationSpeed * Time.deltaTime);
 
-        // Lock X at 270, Z at 0 so model stands upright
-            characterModel.rotation = Quaternion.Euler(270f, newY, 0f);
+        // Rotate only around Y so the player stays upright
+            characterModel.rotation = Quaternion.Euler(0f, newY, 0f);
         }
     }
 }

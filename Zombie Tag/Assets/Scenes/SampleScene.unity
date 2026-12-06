@@ -3150,6 +3150,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: barrel_blue_lid
       objectReference: {fileID: 0}
+    - target: {fileID: 7899780484503330885, guid: ae4df594c58402b418c053c091f5eddd, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ae4df594c58402b418c053c091f5eddd, type: 3}
 --- !u!1001 &648821939
@@ -3985,7 +3989,7 @@ TerrainCollider:
   m_GameObject: {fileID: 931206396}
   m_Material: {fileID: 0}
   m_Enabled: 1
-  m_TerrainData: {fileID: 15600000, guid: 7ec5005c7f1824f5b89492e79a988f87, type: 2}
+  m_TerrainData: {fileID: 15600000, guid: 2e294efe1d943c54dbc4e27a8ff17af5, type: 2}
   m_EnableTreeColliders: 1
 --- !u!218 &931206398
 Terrain:
@@ -9213,3 +9217,60 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9b2da46963c82402e9326b4f0baae941, type: 3}
+
+--- !u!1 &990000001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 990000002}
+  - component: {fileID: 990000003}
+  m_Layer: 0
+  m_Name: ZombieSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &990000002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 990000001}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 7
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &990000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 990000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4358ac3489a1942a38619799a9c794c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  zombiePrefab: {fileID: 5895215694474664195, guid: 9b2da46963c82402e9326b4f0baae941, type: 3}
+  player: {fileID: 587258478}
+  startInterval: 8
+  minInterval: 1.5
+  intervalDecay: 0.97
+  maxZombies: 30
+  minDistanceFromPlayer: 4.5
+  maxDistanceFromPlayer: 20
+  mapMin: {x: 6.2, y: 22}
+  mapMax: {x: 18.1, y: 35.8}
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 4294967231
