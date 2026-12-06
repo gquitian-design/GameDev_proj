@@ -1,0 +1,19 @@
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/.plastic/
+*.csproj
+*.sln
+.DS_Store
+
+# Stray .meta files Unity made for non-asset folders
+/Assets.meta
+/Packages.meta
+/ProjectSettings.meta
+/Logs.meta
+/UserSettings.meta
+/*.sln.meta
+/*.csproj.meta
+/ignore.conf.meta

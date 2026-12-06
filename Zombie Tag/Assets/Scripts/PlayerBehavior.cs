@@ -11,11 +11,19 @@ public class PlayerBehavior : MonoBehaviour
     public Transform characterModel;
     private CharacterController controller;
     private float groundY;
+    private Quaternion initialModelRotation;
+    private float currentY = 0f;
+
     // Start is called before the first frame update
     void Start()
     {
-      controller = GetComponent<CharacterController>();  
-      groundY = transform.position.y; // locks y of init position
+        controller = GetComponent<CharacterController>();  
+        groundY = transform.position.y; // locks y of init position
+
+        if (characterModel != null)
+        {
+            initialModelRotation = characterModel.rotation;
+        }
     }
 
     // Update is called once per frame
@@ -55,10 +63,9 @@ public class PlayerBehavior : MonoBehaviour
         {
             float targetY = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
 
-            float newY = Mathf.LerpAngle(characterModel.eulerAngles.y, targetY, rotationSpeed * Time.deltaTime);
+            currentY = Mathf.LerpAngle(currentY, targetY, rotationSpeed * Time.deltaTime);
 
-        // Lock X at 270, Z at 0 so model stands upright
-            characterModel.rotation = Quaternion.Euler(270f, newY, 0f);
+            characterModel.rotation = Quaternion.AngleAxis(currentY, Vector3.up) * initialModelRotation;
         }
     }
 }
